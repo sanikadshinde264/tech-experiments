@@ -1,6 +1,6 @@
 # 🚀 PracForge
 
-> 💻 Practical Coding • 🧠 Problem Solving • 📊 Data • 🤖 AI • 🚀 Continuous Learning
+💻 Practical Coding • 🧠 Problem Solving • 📊 Data • 🤖 AI • 🚀 Continuous Learning
 
 **PracForge** is my practical learning repository where I build, experiment, and improve my technical skills through hands-on projects.
 
