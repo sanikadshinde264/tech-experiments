@@ -1,8 +1,8 @@
-# 🚀 PracForge
+# 🚀 TechExperiments
 
 💻 Practical Coding • 🧠 Problem Solving • 📊 Data • 🤖 AI • 🚀 Continuous Learning
 
-**PracForge** is my practical learning repository where I build, experiment, and improve my technical skills through hands-on projects.
+**TechExperiments** is my practical learning repository where I build, experiment, and improve my technical skills through hands-on projects.
 
 ✨ This repository covers:
 
