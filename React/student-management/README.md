@@ -425,7 +425,7 @@ The project uses:
 
 🎓 B.Tech Computer Science and Engineering
 
-🐙 GitHub: [sanikadshinde264](https://github.com/sanikadshinde264)
+🐙 GitHub: [sanikadeepakshinde](https://github.com/sanikadeepakshinde)
 
 ---
 
