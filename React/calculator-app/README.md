@@ -112,6 +112,8 @@ The project demonstrates practical knowledge of **React.js, JavaScript, CSS, com
 
 ## ▶️ How to Run the Project
 
+### 1️⃣ Clone the Repository
+
 ```bash
 git clone https://github.com/sanikadshinde264/tech-experiments.git
 ```
