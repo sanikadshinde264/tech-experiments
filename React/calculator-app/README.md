@@ -113,11 +113,14 @@ The project demonstrates practical knowledge of **React.js, JavaScript, CSS, com
 ## ▶️ How to Run the Project
 
 ```bash
-# 1. Clone the repository
-git clone <your-github-repository-url>
+git clone https://github.com/sanikadshinde264/tech-experiments.git
+```
 
 # 2. Navigate to the project folder
-cd calculator-app
+
+```bash
+cd tech-experiments/React/calculator-app
+```
 
 # 3. Install dependencies
 npm install
@@ -163,4 +166,4 @@ npm run preview
 ## 👤 Author and Contact
 
 **Sanika Shinde** <br>
-📧 [sanikadshinde264@gmail.com](mailto:sanikadshinde264@gmail.com) | 🔗 [linkedin.com/in/sanikadshinde264](https://www.linkedin.com/in/sanikadshinde264)
+📧 [sanikadeepakshinde@gmail.com](mailto:sanikadeepakshinde@gmail.com) | 🔗 [linkedin.com/in/sanikadshinde264](https://www.linkedin.com/in/sanikadshinde264)
