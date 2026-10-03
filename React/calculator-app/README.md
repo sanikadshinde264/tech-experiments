@@ -131,12 +131,6 @@ npm install
 npm run dev
 ```
 
-Open the application in your browser using the URL provided by Vite, usually:
-
-```text
-http://localhost:5173/
-```
-
 ## 🏗️ Build for Production
 
 ```bash
