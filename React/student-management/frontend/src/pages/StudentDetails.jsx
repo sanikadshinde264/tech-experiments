@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { getStudentById, deleteStudent } from "../services/studentService";
 import { formatDate } from "../utils/formatDate";
+import { useToast } from "../components/ToastProvider";
 import Loader from "../components/Loader";
 import Alert from "../components/Alert";
 import ConfirmModal from "../components/ConfirmModal";
@@ -16,10 +17,11 @@ const DetailItem = ({ label, value }) => (
 const StudentDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const toast = useToast();
 
   const [student, setStudent] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [loadError, setLoadError] = useState("");
   const [showConfirm, setShowConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -29,7 +31,7 @@ const StudentDetails = () => {
         const data = await getStudentById(id);
         setStudent(data);
       } catch (err) {
-        setError(err.message);
+        setLoadError(err.message);
       } finally {
         setLoading(false);
       }
@@ -41,16 +43,17 @@ const StudentDetails = () => {
     try {
       setDeleting(true);
       const res = await deleteStudent(id);
-      navigate("/students", { state: { message: res.message } });
+      toast.success(res.message);
+      navigate("/students");
     } catch (err) {
-      setError(err.message);
+      toast.error(err.message);
       setShowConfirm(false);
       setDeleting(false);
     }
   };
 
   if (loading) return <Loader text="Loading student details..." />;
-  if (!student) return <Alert type="error" message={error || "Student not found"} />;
+  if (!student) return <Alert type="error" message={loadError || "Student not found"} />;
 
   return (
     <div>
@@ -58,8 +61,6 @@ const StudentDetails = () => {
         <h2>Student Details</h2>
         <Link to="/students" className="btn btn-light">← Back to list</Link>
       </div>
-
-      <Alert type="error" message={error} onClose={() => setError("")} />
 
       <div className="card">
         <div className="profile-head">
@@ -89,12 +90,8 @@ const StudentDetails = () => {
         </div>
 
         <div className="form-actions">
-          <Link to={`/students/edit/${student._id}`} className="btn btn-warning">
-            Edit
-          </Link>
-          <button className="btn btn-danger" onClick={() => setShowConfirm(true)}>
-            Delete
-          </button>
+          <Link to={`/students/edit/${student._id}`} className="btn btn-warning">Edit</Link>
+          <button className="btn btn-danger" onClick={() => setShowConfirm(true)}>Delete</button>
         </div>
       </div>
 

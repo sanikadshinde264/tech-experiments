@@ -5,8 +5,16 @@ const dotenv = require("dotenv");
 // Load .env variables FIRST, before anything uses them
 dotenv.config();
 
+// Stop early with a clear message if the secret is missing
+if (!process.env.JWT_SECRET) {
+  console.error("JWT_SECRET is missing in backend/.env");
+  process.exit(1);
+}
+
 const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRoutes");
+const { protect } = require("./middleware/authMiddleware");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
 connectDB();
@@ -21,7 +29,9 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.json({ success: true, message: "Student Management API is running" });
 });
-app.use("/api/students", studentRoutes);
+
+app.use("/api/auth", authRoutes); // public: login
+app.use("/api/students", protect, studentRoutes); // private: needs a token
 
 // Error handling (must be last)
 app.use(notFound);

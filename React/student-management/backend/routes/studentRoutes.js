@@ -3,6 +3,7 @@ const router = express.Router();
 
 const {
   getStudents,
+  getFilterOptions,
   getStudentById,
   createStudent,
   updateStudent,
@@ -11,9 +12,9 @@ const {
 } = require("../controllers/studentController");
 const validateObjectId = require("../middleware/validateObjectId");
 
-// IMPORTANT: "/stats" must come BEFORE "/:id",
-// otherwise Express treats the word "stats" as an ID.
+// IMPORTANT: fixed paths ("/stats", "/filters") must come BEFORE "/:id"
 router.get("/stats", getStudentStats);
+router.get("/filters", getFilterOptions);
 
 router.route("/").get(getStudents).post(createStudent);
 

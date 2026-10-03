@@ -1,7 +1,14 @@
 import api from "./api";
 
-export const getStudents = async (search = "") => {
-  const res = await api.get("/students", { params: { search } });
+// params: { search, course, year, gender, city, sortBy, order, page, limit }
+// Returns the full response: { data, total, page, totalPages, ... }
+export const getStudents = async (params = {}) => {
+  const res = await api.get("/students", { params });
+  return res.data;
+};
+
+export const getFilterOptions = async () => {
+  const res = await api.get("/students/filters");
   return res.data.data;
 };
 

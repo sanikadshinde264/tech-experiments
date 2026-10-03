@@ -520,3 +520,255 @@ tbody tr:hover { background: #f9fafb; }
     text-align: center;
   }
 }
+
+/* ---------- Search filters, sorting, pagination ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.filter-select {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+  min-width: 140px;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+th.sortable:hover {
+  color: var(--primary);
+}
+
+.sort-icon {
+  font-size: 0.7rem;
+  margin-left: 2px;
+}
+
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+.pagination {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.page-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.page-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Toast notifications ---------- */
+.toast-container {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  border-left: 5px solid var(--success);
+  animation: slideIn 0.25s ease;
+}
+
+.toast-error {
+  border-left-color: var(--danger);
+}
+
+.toast p {
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.toast button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+@keyframes slideIn {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ---------- Theme button ---------- */
+.theme-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* ---------- Dark mode ---------- */
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --border: #334155;
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .modal,
+[data-theme="dark"] .input,
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .filter-select {
+  background: #0f172a;
+  color: var(--text);
+}
+
+[data-theme="dark"] .modal {
+  background: var(--card);
+}
+
+[data-theme="dark"] th {
+  background: #273449;
+}
+
+[data-theme="dark"] tbody tr:hover {
+  background: #273449;
+}
+
+[data-theme="dark"] .bar-track {
+  background: #334155;
+}
+
+[data-theme="dark"] .btn-light {
+  background: #334155;
+  color: var(--text);
+}
+
+[data-theme="dark"] .spinner {
+  border-color: #334155;
+  border-top-color: var(--primary);
+}
+
+[data-theme="dark"] .alert-success {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+[data-theme="dark"] .alert-error {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+@media (max-width: 768px) {
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    max-width: none;
+  }
+
+  .filter-select {
+    flex: 1 1 140px;
+  }
+}
+
+/* ---------- Login page ---------- */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(135deg, #1e1b4b, #4f46e5);
+}
+
+.login-card {
+  background: var(--card);
+  width: 100%;
+  max-width: 400px;
+  padding: 32px 28px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.login-logo {
+  font-size: 2.6rem;
+}
+
+.login-sub {
+  margin-bottom: 20px;
+}
+
+.login-card form {
+  text-align: left;
+}
+
+.login-field {
+  margin-bottom: 16px;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+.header .btn-sm {
+  white-space: nowrap;
+}

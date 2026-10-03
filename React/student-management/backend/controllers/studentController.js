@@ -4,27 +4,78 @@ const asyncHandler = require("../middleware/asyncHandler");
 // Escape special regex characters so search text is treated as plain text
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-// @desc    Get all students (supports ?search=text)
-// @route   GET /api/students
+// Only these fields may be used for sorting (prevents bad input)
+const ALLOWED_SORT_FIELDS = [
+  "studentId",
+  "fullName",
+  "email",
+  "course",
+  "year",
+  "createdAt",
+];
+
+// @desc    Get students with search, filters, sorting and pagination
+// @route   GET /api/students?search=&course=&year=&gender=&city=&sortBy=&order=&page=&limit=
 const getStudents = asyncHandler(async (req, res) => {
-  const { search } = req.query;
-  let filter = {};
+  const { search, course, year, gender, city } = req.query;
+
+  // Pagination values (with safe defaults)
+  const page = Math.max(parseInt(req.query.page) || 1, 1);
+  const limit = Math.min(Math.max(parseInt(req.query.limit) || 10, 1), 100);
+
+  // Sorting values (with safe defaults)
+  const sortBy = ALLOWED_SORT_FIELDS.includes(req.query.sortBy)
+    ? req.query.sortBy
+    : "createdAt";
+  const sortOrder = req.query.order === "asc" ? 1 : -1;
+
+  // Build the filter object step by step
+  const filter = {};
 
   if (search && search.trim() !== "") {
     const regex = new RegExp(escapeRegex(search.trim()), "i");
-    filter = {
-      $or: [
-        { fullName: regex },
-        { email: regex },
-        { course: regex },
-        { studentId: regex },
-      ],
-    };
+    filter.$or = [
+      { fullName: regex },
+      { email: regex },
+      { course: regex },
+      { studentId: regex },
+    ];
   }
 
-  const students = await Student.find(filter).sort({ createdAt: -1 });
+  if (course) filter.course = course;
+  if (year) filter.year = Number(year);
+  if (gender) filter.gender = gender;
+  if (city) filter.city = city;
 
-  res.json({ success: true, count: students.length, data: students });
+  const total = await Student.countDocuments(filter);
+
+  const students = await Student.find(filter)
+    .collation({ locale: "en" }) // case-insensitive sorting (a, B, c)
+    .sort({ [sortBy]: sortOrder, _id: 1 }) // _id keeps order stable between pages
+    .skip((page - 1) * limit)
+    .limit(limit);
+
+  res.json({
+    success: true,
+    count: students.length,
+    total,
+    page,
+    limit,
+    totalPages: Math.ceil(total / limit),
+    data: students,
+  });
+});
+
+// @desc    Get values for the filter dropdowns
+// @route   GET /api/students/filters
+const getFilterOptions = asyncHandler(async (req, res) => {
+  const courses = await Student.distinct("course");
+  const cities = await Student.distinct("city");
+
+  res.json({
+    success: true,
+    data: { courses: courses.sort(), cities: cities.sort() },
+  });
 });
 
 // @desc    Get single student
@@ -56,8 +107,8 @@ const createStudent = asyncHandler(async (req, res) => {
 // @route   PUT /api/students/:id
 const updateStudent = asyncHandler(async (req, res) => {
   const student = await Student.findByIdAndUpdate(req.params.id, req.body, {
-    new: true, // return the updated document
-    runValidators: true, // apply schema validation on update
+    new: true,
+    runValidators: true,
   });
 
   if (!student) {
@@ -110,6 +161,7 @@ const getStudentStats = asyncHandler(async (req, res) => {
 
 module.exports = {
   getStudents,
+  getFilterOptions,
   getStudentById,
   createStudent,
   updateStudent,

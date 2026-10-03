@@ -5,15 +5,30 @@ const api = axios.create({
   headers: { "Content-Type": "application/json" },
 });
 
-// Turn every error into a simple readable message
+// Attach the saved token to every request
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+// Turn errors into readable messages, and handle expired logins
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response) {
-      // Backend replied with an error (400, 404, 500...)
       error.message = error.response.data?.message || "Something went wrong";
+
+      // Token expired or invalid: clear it and go to the login page.
+      // (Skip for the login request itself, where 401 means "wrong password".)
+      const isLoginRequest = error.config?.url?.includes("/auth/login");
+      if (error.response.status === 401 && !isLoginRequest) {
+        localStorage.removeItem("token");
+        if (window.location.pathname !== "/login") {
+          window.location.assign("/login");
+        }
+      }
     } else {
-      // Backend did not reply at all
       error.message = "Cannot connect to server. Is the backend running?";
     }
     return Promise.reject(error);
