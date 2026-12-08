@@ -6,8 +6,6 @@
 
 ✨ This repository covers:
 
-- ⚛️ **React** — Frontend development and practical projects
-- 🧩 **DSA** — Data Structures and Algorithms
 - 📊 **Data Science** — Data analysis, visualization, and statistics
 - 🤖 **Machine Learning** — ML concepts, algorithms, and projects
 - 🧠 **Deep Learning** — Neural networks and AI experiments
