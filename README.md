@@ -8,11 +8,14 @@
 
 ## ✨ What This Repository Covers
 
-| Area | Focus |
+| Name | Focus |
 |---|---|
-| 📊 **Data Science** | Data analysis, visualization and statistics |
-| 🤖 **Machine Learning** | ML concepts, algorithms and projects |
-| 🧠 **Deep Learning** | Neural networks and AI experiments |
+| ☕ [**Advanced Java Programming**](Advanced%20Java%20Programming) | AWT, Swing, event handling, networking, JDBC, JSP and Servlets |
+| 💻 [**C Programming**](C%20Programming) | C basics, operators, loops and arrays |
+| 📊 [**Data Science and Visualization**](Data%20Science%20and%20Visualization) | Data analysis, visualization and statistics |
+| 🧠 [**Deep Learning**](Deep%20Learning) | Neural networks and AI experiments |
+| 🤖 [**Machine Learning**](Machine%20Learning) | ML concepts, algorithms and projects |
+| 🐍 [**Python Programming**](Python%20Programming) | Python basics, data structures, OOP and data projects |
 
 ---
 
